@@ -293,10 +293,11 @@
 .toast svg{width:14px;height:14px}
 
 /* Floating CTA */
-.fcta{position:fixed;left:50%;bottom:32px;z-index:45;display:flex;align-items:center;gap:14px;height:68px;padding:0 10px 0 12px;border-radius:var(--r-pill);background:var(--bg-dark);color:#fff;box-shadow:0 20px 40px -12px rgba(0,35,110,.45);transform:translate(-50%,calc(100% + 48px));transition:transform .7s var(--ease),background .35s}
+.fcta{position:fixed;left:50%;width:max-content;max-width:calc(100vw - 32px);white-space:nowrap;bottom:32px;z-index:45;display:flex;align-items:center;gap:14px;height:68px;padding:0 10px 0 12px;border-radius:var(--r-pill);background:var(--bg-dark);color:#fff;box-shadow:0 20px 40px -12px rgba(0,35,110,.45);transform:translate(-50%,calc(100% + 48px));transition:transform .7s var(--ease),background .35s}
 .fcta.is-show{transform:translate(-50%,0)}
 .fcta:hover{background:var(--bg-main)}
-.fcta .thumbs{display:flex}
+.fcta .thumbs{display:flex;flex:none}
+.fcta>*{flex:none}
 .fcta .thumbs i{width:36px;height:44px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px var(--bg-dark);margin-left:-10px}
 .fcta .thumbs i:first-child{margin-left:0}
 .fcta .thumbs svg{width:100%;height:100%}
@@ -417,7 +418,6 @@
   .pc-list{grid-template-columns:1fr}
   .footer{padding:12px 12px 16px}
   .fcta>b{display:none}
-  .fcta>span{white-space:nowrap}
   .hero-tit{font-size:30px}
   .m-br{display:inline}
   .mi-key{display:none}
