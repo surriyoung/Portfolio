@@ -1,25 +1,9 @@
 'use strict';
 /* =========================================================
-   DATA — Figma '디자인 참여한 홈페이지' / '제작한 상세페이지'
+   DATA — 홈 대표 작업 / 상세페이지 (전체 목록은 data.js)
    ========================================================= */
-const WEB = [
-  {no:'01', title:'PLUCK 플럭', sub:'과일 쇼핑몰 · 공동구매', cat:'이커머스', cb:'#F8EEF1', cf:'#5B1E3A', img:'img/web-pluck', w:1440, h:3505,
-   desc:'제철 과일 판매와 인플루언서 공동구매를 함께 운영하는 쇼핑몰 메인 페이지입니다.',
-   meta:[['구분','쇼핑몰 메인'],['참여','메인 디자인'],['시기','2026']],
-   points:['일반 상품 카드와 공동구매 카드를 배경색으로 나눠 정보 위계 구분','시즌 이벤트 배너와 브랜드 스토리 섹션으로 감성 소구','고객센터·FAQ 퀵메뉴를 카드형으로 정리'], sw:['#5B1E3A','#FFB347','#F8EEF1']},
-  {no:'02', title:'동남아 마사지 예약', sub:'해외 마사지샵 예약 플랫폼', cat:'예약 플랫폼', cb:'#E3F2EF', cf:'#1F6B5E', img:'img/web-massage', w:1440, h:3509,
-   desc:'동남아 여행 전 마사지샵을 한국에서 미리 예약하는 플랫폼의 메인 페이지입니다.',
-   meta:[['구분','플랫폼 메인'],['참여','메인 디자인'],['시기','2026']],
-   points:['검색창 중심 히어로로 “지역 → 매장” 탐색 흐름 설계','국가·도시 필터와 매장 카드 리스트를 한 화면에 배치','후기·FAQ 섹션으로 예약 전 신뢰 요소 보강'], sw:['#1F6B5E','#FFFFFF','#222222']},
-  {no:'03', title:'한국교통장애인협회', sub:'공공 협회 홈페이지 리뉴얼', cat:'기관 · 협회', cb:'#E8EEFB', cf:'#0F2557', img:'img/web-ktda', w:1440, h:7371,
-   desc:'공지·교육·영상·웹진 등 콘텐츠가 많은 협회 사이트를 한 페이지에서 탐색할 수 있게 정리했습니다.',
-   meta:[['구분','기관 메인'],['참여','메인 디자인'],['시기','2026']],
-   points:['많은 콘텐츠를 탭과 카드 단위로 묶어 스캔하기 쉽게 구성','네이비 톤으로 공공기관다운 신뢰감 표현','주요 수치를 통계 섹션에서 크게 강조'], sw:['#0F2557','#2B5BD7','#F3F6FB']},
-  {no:'04', title:'DBTRON 디비트론', sub:'RF·마이크로파 솔루션 기업', cat:'기업', cb:'#E4F1FF', cf:'#0B1A33', img:'img/web-dbtron', w:1440, h:6419,
-   desc:'방산·항공우주 RF 부품 기업의 메인 페이지로, 기술 기업다운 무드를 목표로 했습니다.',
-   meta:[['구분','기업 메인'],['참여','메인 디자인'],['시기','2026']],
-   points:['다크 네이비 기반의 테크니컬 무드','이미지–텍스트 교차 지그재그 레이아웃으로 강점 3가지 전달','5대 사업 영역을 가로 패널로 한눈에 비교'], sw:['#0B1A33','#2F6BFF','#FFFFFF']}
-];
+/* 홈 대표 작업 — data.js FEATURED 기준 */
+const WEB = FEATURED.map(id=>PROJECTS.find(p=>p.id===id));
 
 const DETAIL = [
   {no:'01', title:'매일구워 바삭담은 김', cat:'가공식품', cb:'#F1ECE6', cf:'#5A4636', img:'img/dp-gim', w:860, h:9000,
@@ -40,25 +24,13 @@ const DETAIL = [
 const DETAIL_META = [['제작 방식','Claude + AI 이미지 생성'],['사용 툴','Figma, Photoshop'],['사이즈','860px (모바일 기준)']];
 
 /* =========================================================
-   Helpers
-   ========================================================= */
-const $ = (s,c=document)=>c.querySelector(s);
-const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
-const ICON = {
-  arrowUR:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-  arrowR:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-  expand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>'
-};
-const clamp01 = v=>Math.min(Math.max(v,0),1);
-
-/* =========================================================
    Render
    ========================================================= */
 function renderWeb(){
   $('#tplTrack').innerHTML = WEB.map((p,i)=>`
-    <button class="tc" data-idx="${i}" aria-label="${p.title} 전체 디자인 보기">
-      <div class="tc-thumb"><img src="${p.img}-th.webp" alt="${p.title} 메인 페이지 상단" width="960" height="600" loading="lazy" draggable="false"><span class="ibtn">${ICON.arrowUR}</span></div>
-      <div class="tc-info"><div><h3>${p.title}</h3><p>${p.sub}</p></div><span class="cat" style="--cb:${p.cb};--cf:${p.cf}">${p.cat}</span></div>
+    <button class="tc${p.ing && !Lock.isOpen() ? ' is-locked' : ''}" data-idx="${i}" aria-label="${p.title} 전체 디자인 보기">
+      <div class="tc-thumb"><img src="${p.thumb}" alt="${p.title} 메인 페이지 상단" width="960" height="600" loading="lazy" draggable="false">${p.ing && !Lock.isOpen() ? `<span class="tc-lock" aria-hidden="true">${ICON.lock}</span>` : ''}${p.ing ? '<span class="tc-ing">진행 중</span>' : ''}<span class="ibtn">${ICON.arrowUR}</span></div>
+      <div class="tc-info"><div><h3>${p.title}</h3><p>${p.sub||''}</p></div><span class="cat" style="--cb:${p.cb};--cf:${p.cf}">${p.cat}</span></div>
     </button>`).join('');
 }
 function renderDetailGrid(){
@@ -70,11 +42,11 @@ function renderDetailGrid(){
         <span class="dp-arrow">${ICON.arrowUR}</span>
       </div>
     </button>`).join('') + `
-    <a href="#contact" class="dp-more rv" style="--i:3"><div><b>더 배우고,<br>더 만들어 보겠습니다</b><p>상세페이지는 아직 배우는 중입니다. 피드백은 언제든 환영합니다.</p></div><span class="ibtn">${ICON.arrowR}</span></a>`;
-  $('#fctaThumbs').innerHTML = DETAIL.slice(0,3).map(p=>`<i><img src="${p.img}-th.webp" alt="" loading="lazy"></i>`).join('');
+    <a href="portfolio.html" class="dp-more rv" style="--i:3"><div><b>홈페이지 작업이<br>더 궁금하다면</b><p>퍼블리싱·디자인·웹앱 작업 ${PROJECTS.length}건을 연도별로 정리했습니다.</p></div><span class="ibtn">${ICON.arrowR}</span></a>`;
+  $('#fctaThumbs').innerHTML = PROJECTS.filter(p=>p.thumb&&!p.ing).slice(0,3).map(p=>`<i><img src="${p.thumb}" alt="" loading="lazy"></i>`).join('');
 }
 function renderTicker(){
-  const items=[['Ps','Photoshop','#E4F1FF','#001E36','#31A8FF'],['Fg','Figma','#F4EEFF','#1E1E1E','#CCABFF'],['Ai','Illustrator','#FFEFD5','#330000','#FF9A00'],['H5','HTML5','#FDE8EE','#E44D26','#fff'],['C3','CSS3','#E1F4FD','#0046FF','#fff'],['JS','JavaScript','#FFF6CC','#FFD600','#191F28'],['Fl','Flutter','#E1F4FD','#02569B','#8CD2F5'],['Rw','반응형 웹','#E4F1FF','#fff','#0046FF'],['AI','AI 이미지 생성','#F4EEFF','#0F1115','#CCABFF'],['W','WebP 최적화','#E6F6EF','#48CC4F','#fff'],['Aa','타이포그래피','#F4F5F7','#191F28','#fff']];
+  const items=[['Ps','Photoshop','#E4F1FF','#001E36','#31A8FF'],['Fg','Figma','#F4EEFF','#1E1E1E','#CCABFF'],['Ai','Illustrator','#FFEFD5','#330000','#FF9A00'],['H5','HTML5','#FDE8EE','#E44D26','#fff'],['C3','CSS3','#E1F4FD','#0046FF','#fff'],['JS','JavaScript','#FFF6CC','#FFD600','#191F28'],['Gs','GSAP','#E6F6EF','#0F1115','#88CE02'],['Sw','Swiper','#E4F1FF','#0080FF','#fff'],['Fl','Flutter','#E1F4FD','#02569B','#8CD2F5'],['Rw','반응형 웹','#E4F1FF','#fff','#0046FF'],['G5','그누보드','#F4F5F7','#191F28','#fff'],['Wa','웹접근성','#FFF6CC','#0F1115','#FFD600']];
   const one=items.map(([g,l,bg,ib,ic])=>`<div class="tk"><div class="tk-ico" style="--c:${bg}"><b style="background:${ib};color:${ic}">${g}</b></div><span>${l}</span></div>`).join('');
   $('#ticker').innerHTML=one+one;
 }
@@ -82,19 +54,12 @@ function renderTicker(){
 /* =========================================================
    Interactions
    ========================================================= */
-function initHeader(){
-  const hd=$('#header'), menu=$('#hdMenu'), gnb=$('#gnb');
-  const on=()=>hd.classList.toggle('is-scrolled',scrollY>20);
-  addEventListener('scroll',on,{passive:true}); on();
-  menu.addEventListener('click',()=>{const o=gnb.classList.toggle('is-open');menu.setAttribute('aria-expanded',o)});
-  $$('a',gnb).forEach(a=>a.addEventListener('click',()=>{gnb.classList.remove('is-open');menu.setAttribute('aria-expanded',false)}));
-}
 function initNavigation(){
-  const secs=$$('[data-sec]'), links=[...$$('#gnb a'),...$$('#dotNav a')], dot=$('#dotNav');
+  const secs=$$('[data-sec]'), links=$$('#dotNav a'), dot=$('#dotNav');
   const spy=()=>{
     const mid=innerHeight*.4; let cur='';
     secs.forEach(s=>{const r=s.getBoundingClientRect(); if(r.top<=mid&&r.bottom>mid) cur=s.id;});
-    links.forEach(l=>l.classList.toggle('is-active',l.hash==='#'+cur||(cur==='process'&&l.hash==='#detail'&&!!l.closest('#gnb'))));
+    links.forEach(l=>l.classList.toggle('is-active',l.hash==='#'+cur));
     dot.classList.toggle('is-show',scrollY>$('#hero').offsetHeight-innerHeight*.5);
   };
   addEventListener('scroll',spy,{passive:true}); spy();
@@ -128,13 +93,14 @@ function initHero(){
   mute.addEventListener('click',()=>{v.muted=!v.muted; const on=!v.muted; mute.classList.toggle('is-on',on); mute.setAttribute('aria-pressed',on); mute.setAttribute('aria-label',on?'영상 소리 끄기':'영상 소리 켜기'); if(on) v.play().catch(()=>{});});
 }
 function initScrollFill(){
-  const lines=$$('#fillTit .fill');
-  const run=()=>{lines.forEach((l,i)=>{const r=l.getBoundingClientRect(); const start=innerHeight*.8-i*40; const p=clamp01((start-r.top)/(innerHeight*.5)); l.style.backgroundPosition=`${100-p*100}% 0`;});};
-  addEventListener('scroll',run,{passive:true}); run();
-}
-function initReveal(){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});
-  $$('.rv').forEach(el=>io.observe(el));
+  /* 한 줄씩 순서대로 채움 — 윗줄이 다 채워지면 다음 줄 시작 */
+  const tit=$('#fillTit'), lines=$$('.fill',tit), n=lines.length;
+  const run=()=>{
+    const r=tit.getBoundingClientRect();
+    const p=clamp01((innerHeight*.8-r.top)/(innerHeight*.55));
+    lines.forEach((l,i)=>{l.style.backgroundPosition=`${100-clamp01(p*n-i)*100}% 0`;});
+  };
+  addEventListener('scroll',run,{passive:true}); addEventListener('resize',run); run();
 }
 function initMiniFlow(){
   const items=$$('#miniFlow div'); let i=0;
@@ -166,64 +132,26 @@ function initTplSwiper(){
   addEventListener('pointerup',()=>bd=false);
 }
 function initFloatingCta(){
-  const el=$('#fcta'), ft=$('#contact'), zones=[$('#web'),$('#detail')];
+  /* 맨 위·맨 아래가 아니면 항상 노출 */
+  const el=$('#fcta');
   const run=()=>{
-    const ftIn=ft.getBoundingClientRect().top<innerHeight;
-    const inDetail=zones.some(z=>{const r=z.getBoundingClientRect(); return r.top<innerHeight*.85&&r.bottom>innerHeight*.15;});
-    el.classList.toggle('is-show',scrollY>innerHeight*2.2&&!ftIn&&!inDetail&&!document.documentElement.classList.contains('is-locked'));
+    const atTop=scrollY<=10, atBottom=innerHeight+scrollY>=document.documentElement.scrollHeight-10;
+    el.classList.toggle('is-show',!atTop&&!atBottom&&!document.documentElement.classList.contains('is-locked'));
   };
-  addEventListener('scroll',run,{passive:true}); run();
+  addEventListener('scroll',run,{passive:true}); addEventListener('resize',run); run();
 }
-function initCopyEmail(){
-  const toast=$('#toast'); let tm;
-  $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
-    const v=b.dataset.copy;
-    try{await navigator.clipboard.writeText(v)}catch(e){const ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
-    toast.classList.add('is-show'); clearTimeout(tm); tm=setTimeout(()=>toast.classList.remove('is-show'),2200);
+function initViewer(){
+  const webItems = WEB.map(toViewItem);
+  const detailItems = DETAIL.map(p=>({
+    title:p.title, cat:p.cat, cb:p.cb, cf:p.cf, meta:DETAIL_META, sw:p.sw,
+    blocks:[['디자인 포인트',p.points]], pages:[{name:'상세페이지',src:p.img+'.webp',w:p.w,h:p.h}]
   }));
-}
-function initViewerModal(){
-  const modal=$('#modal'), scroller=$('#modalScroll'), mv=$('#mv'); let list=DETAIL, kind='detail', cur=0, lastFocus=null;
-  const fill=i=>{
-    cur=(i+list.length)%list.length; const p=list[cur];
-    $('#miCount').innerHTML=`<b>${p.no}</b> / 0${list.length}`;
-    const cat=$('#miCat'); cat.textContent=p.cat; cat.style.setProperty('--cb',p.cb); cat.style.setProperty('--cf',p.cf);
-    $('#miTitle').textContent=p.title;
-    const desc=$('#miDesc'); desc.textContent=p.desc||''; desc.hidden=!p.desc;
-    const meta=[...(p.meta||DETAIL_META),['컬러','']];
-    $('#miMeta').innerHTML=meta.map(([k,v])=>`<dt>${k}</dt><dd>${k==='컬러'?`<div class="mi-swatch">${p.sw.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div>`:v}</dd>`).join('');
-    $('#miPoints').innerHTML=p.points.map(t=>`<li>${t}</li>`).join('');
-    // 원본 통이미지는 모달을 여는 시점에 src를 할당해 로드 (초기 LCP 최적화)
-    mv.classList.add('is-loading');
-    mv.innerHTML=`<img alt="${p.title} 전체 디자인" width="${p.w}" height="${p.h}"><div class="mv-end"><span>${p.no}. ${p.title} — END</span><button data-next>다음 작업물 보기 ${ICON.arrowR}</button></div>`;
-    const img=$('img',mv); img.onload=()=>{img.classList.add('is-loaded');mv.classList.remove('is-loading')}; img.src=p.img+'.webp';
-    scroller.scrollTop=0;
-  };
-  const open=(k,i)=>{
-    kind=k; list=k==='web'?WEB:DETAIL; modal.classList.toggle('is-web',k==='web');
-    lastFocus=document.activeElement; fill(i);
-    const sw=innerWidth-document.documentElement.clientWidth;
-    document.documentElement.classList.add('is-locked'); document.body.style.paddingRight=sw+'px';
-    modal.classList.add('is-open'); modal.setAttribute('aria-hidden','false');
-    requestAnimationFrame(()=>requestAnimationFrame(()=>modal.classList.add('is-in')));
-    $('.mi-close',modal).focus({preventScroll:true});
-    $('#fcta').classList.remove('is-show');
-  };
-  const close=()=>{
-    modal.classList.remove('is-in'); modal.setAttribute('aria-hidden','true');
-    setTimeout(()=>{modal.classList.remove('is-open'); document.documentElement.classList.remove('is-locked'); document.body.style.paddingRight=''; lastFocus&&lastFocus.focus({preventScroll:true});},350);
-  };
-  $('#dpGrid').addEventListener('click',e=>{const c=e.target.closest('.dp-card'); if(c) open('detail',+c.dataset.idx);});
-  $('#tplTrack').addEventListener('click',e=>{const c=e.target.closest('.tc'); if(c) open('web',+c.dataset.idx);});
-  modal.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) close(); if(e.target.closest('[data-next]')) fill(cur+1); if(e.target===scroller||e.target.classList.contains('modal-wrap')) close(); });
-  $('#miPrev').addEventListener('click',()=>fill(cur-1));
-  $('#miNext').addEventListener('click',()=>fill(cur+1));
-  document.addEventListener('keydown',e=>{
-    if(!modal.classList.contains('is-open')) return;
-    if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') fill(cur-1); else if(e.key==='ArrowRight') fill(cur+1);
-  });
+  $('#tplTrack').addEventListener('click',e=>{const c=e.target.closest('.tc'); if(c) Viewer.open(webItems,+c.dataset.idx);});
+  $('#dpGrid').addEventListener('click',e=>{const c=e.target.closest('.dp-card'); if(c) Viewer.open(detailItems,+c.dataset.idx,{kind:'detail'});});
 }
 
 /* init */
+$('#pfTotal').textContent=PROJECTS.length; $('#fctaTotal').textContent=PROJECTS.length+'건';
 renderWeb(); renderDetailGrid(); renderTicker();
-initHeader(); initNavigation(); initHero(); initScrollFill(); initReveal(); initMiniFlow(); initTplSwiper(); initFloatingCta(); initCopyEmail(); initViewerModal();
+document.addEventListener('pf-unlock',renderWeb);
+initHeader(); initNavigation(); initHero(); initScrollFill(); initReveal(); initMiniFlow(); initTplSwiper(); initFloatingCta(); initCopyEmail(); initViewer();

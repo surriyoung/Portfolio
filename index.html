@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SUYOUNG. | 웹퍼블리셔 최수영 포트폴리오</title>
-<meta name="description" content="웹퍼블리셔 최수영의 포트폴리오입니다. 웹디자인·퍼블리싱 실무와 상세페이지 작업물을 소개합니다.">
+<meta name="description" content="웹퍼블리셔 최수영의 포트폴리오입니다. 반응형 퍼블리싱을 기본으로 UI 디자인과 Flutter 웹앱까지 작업합니다.">
 <meta name="theme-color" content="#0046FF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SUYOUNG. | 웹퍼블리셔 최수영 포트폴리오">
-<meta property="og:description" content="저는 발전을 도모하는 퍼블리셔 최수영입니다. UI/UX Designer · Web Publisher · Flutter App Developer">
-<meta property="og:image" content="https://surriyoung.github.io/Portfolio_2026ver_DetailPage/img/og-image.jpg">
+<meta property="og:description" content="퍼블리싱을 기본으로 디자인과 웹앱까지 만드는 퍼블리셔 최수영입니다. Web Publisher · UI Designer · Flutter WebApp">
+<meta property="og:image" content="https://surriyoung.github.io/Portfolio/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,8 +20,8 @@
 <!-- Font / CSS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,14 +31,11 @@
   <div class="hd-bar">
     <a href="#top" class="logo" aria-label="SUYOUNG 홈"><em>SUYOUNG<span>.</span></em></a>
     <nav class="gnb" id="gnb" aria-label="주요 메뉴">
-      <a href="#about">About</a>
-      <a href="#web">Web Archive</a>
-      <a href="#detail">Detail Pages</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html" class="is-active" aria-current="page">HOME</a>
+      <a href="portfolio.html">WORK</a>
     </nav>
     <div class="hd-util">
-      <a href="최수영_이력서.pdf" download="최수영_이력서.pdf" class="btn gray no-ico">이력서</a>
-      <a href="#detail" class="btn dark no-ico">작업물 보기</a>
+      <a href="최수영_이력서.pdf" download="최수영_이력서.pdf" class="btn dark no-ico">이력서</a>
       <button class="hd-menu" id="hdMenu" aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -46,9 +43,8 @@
 
 <nav class="dot-nav" id="dotNav" aria-hidden="true">
   <a href="#about"><i></i><span>About</span></a>
-  <a href="#web"><i></i><span>Web</span></a>
-  <a href="#detail"><i></i><span>Detail</span></a>
   <a href="#process"><i></i><span>Process</span></a>
+  <a href="#work"><i></i><span>Work</span></a>
   <a href="#contact"><i></i><span>Contact</span></a>
 </nav>
 
@@ -58,11 +54,11 @@
   <section class="hero" id="hero" aria-label="소개">
     <div class="hero-sticky">
       <div class="hero-tit-wrap" id="heroTit">
-        <h1 class="hero-tit">저는 발전을 도모하는<br>
-          <span class="rot" id="rot"><ul><li>UI/UX 디자이너</li><li>퍼블리셔</li><li>Flutter 개발자</li></ul></span><br class="m-br"> 최수영입니다.
+        <h1 class="hero-tit">아이디어를 화면 위<br class="m-br"> 현실로 만드는<br>
+          <span class="rot" id="rot"><ul><li>퍼블리셔</li><li>UI/UX 디자이너</li><li>웹앱 개발자</li></ul></span><br class="m-br"> 최수영입니다.
         </h1>
         <div class="hero-cta">
-          <a href="#detail" class="btn main"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>상세페이지 작업물 보기</a>
+          <a href="portfolio.html" class="btn main"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>작업물 보기</a>
           <a href="최수영_이력서.pdf" download="최수영_이력서.pdf" class="btn line"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>이력서 다운로드</a>
         </div>
       </div>
@@ -73,8 +69,8 @@
           <source src="img/hero-video.mp4" type="video/mp4">
         </video>
         <div class="hero-media-copy">
-          <b>웹퍼블리셔로 근무해왔고,<br>다양한 방향으로의 성장을 도모합니다</b>
-          <p>UI/UX Designer · Web Publisher · Flutter App Developer</p>
+          <b>퍼블리싱을 기본으로,<br>디자인부터 웹앱까지 직접 만듭니다</b>
+          <p>Web Publisher · UI Designer · Flutter WebApp</p>
         </div>
         <button class="hero-mute" id="heroMute" aria-label="영상 소리 켜기" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="x" d="m16 9 5 6M21 9l-5 6"/><path class="w" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button>
       </div>
@@ -104,9 +100,9 @@
         </svg>
       </div>
       <h2 class="intro-tit" id="fillTit">
-        <span class="fill">웹에이전시에서 퍼블리셔로 근무하며</span><br>
-        <span class="fill">다져온 화면 구성력과 구현 이해도를 바탕으로,</span><br>
-        <span class="fill main">상세페이지 디자인 분야에 도전해보고 싶습니다.</span>
+        <span class="fill">디자인부터 프론트까지,</span><br>
+        <span class="fill">감각과 코드를 잇는</span><br>
+        <span class="fill main">최수영입니다.</span>
       </h2>
     </div>
     <div class="ticker" aria-label="보유 스킬">
@@ -121,22 +117,22 @@
         <div>
           <div class="sec-head left rv">
             <span class="sec-label">About</span>
-            <h2 class="sec-tit">웹 실무로 다진 기본기,<br><em>상세페이지로</em> 확장합니다</h2>
+            <h2 class="sec-tit">퍼블리싱을 기본으로,<br><em>디자인과 웹앱까지</em> 만듭니다</h2>
           </div>
           <div class="profile rv" style="--i:1">
             <dl>
               <dt>Name</dt><dd>최수영</dd>
-              <dt>Position</dt><dd>Web Publisher → Detail Page Designer</dd>
+              <dt>Position</dt><dd>Web Publisher · UI Designer</dd>
               <dt>Now</dt><dd>웹에이전시 퍼블리셔 재직 중</dd>
-              <dt>Focus</dt><dd>모바일 가독성 · 정보 위계 · 전환</dd>
+              <dt>Focus</dt><dd>반응형 · 웹표준 · 디자인과 구현의 연결</dd>
             </dl>
           </div>
         </div>
         <div class="about-body rv" style="--i:2">
-          <p>현재 웹에이전시에서 퍼블리셔로 근무하며 <strong>웹디자인부터 반응형 퍼블리싱까지</strong> 폭넓은 실무를 수행하고 있습니다. 틈틈이 사이드 프로젝트로 상세페이지를 제작하면서, 제한된 세로 스크롤 안에서 고객의 시선을 사로잡고 <strong>구매 전환을 이끄는 기획과 비주얼 연출</strong>에 큰 매력을 느꼈습니다.</p>
-          <p>웹 화면의 가독성과 레이아웃 균형, 실제 브라우저·모바일 환경에서의 구현 감각을 갖추고 있어 상세페이지 시안 제작부터 <strong>에셋 정리·등록 대응까지</strong> 매끄럽게 이어갈 수 있습니다. 탄탄한 실무 기본기를 토대로 상세페이지 전문 디자이너로서 한 단계 더 성장하고 싶습니다.</p>
+          <p>웹에이전시에서 퍼블리셔로 근무하며 <strong>홈페이지·쇼핑몰·관리자·웹앱</strong>까지 다양한 형태의 사이트를 구현해 왔습니다. 직접 코딩뿐 아니라 그누보드·아임웹·퍼스트몰 같은 빌더 환경에서도 작업하며, 어떤 환경에서든 <strong>디자인 의도 그대로 구현하는 것</strong>을 기본으로 합니다.</p>
+          <p>최근에는 홈페이지 디자인을 처음부터 맡아 <strong>시안부터 퍼블리싱까지 한 번에</strong> 진행하고 있고, Flutter로 웹사이트를 앱으로 감싸 결제·권한까지 연동하는 웹앱 작업도 하고 있습니다. 화면을 그리는 사람과 만드는 사람 사이의 간극을 줄이는 퍼블리셔가 되고 싶습니다.</p>
           <div class="about-tags">
-            <span class="tag">Photoshop</span><span class="tag">Figma</span><span class="tag">Illustrator</span><span class="tag">HTML5 / CSS3</span><span class="tag">JavaScript (jQuery)</span><span class="tag">반응형 웹 구축</span><span class="tag">Flutter</span><span class="tag">Claude · AI 이미지 생성</span>
+            <span class="tag">HTML5 / CSS3</span><span class="tag">JavaScript</span><span class="tag">GSAP · Swiper</span><span class="tag">반응형 웹</span><span class="tag">그누보드 · 아임웹 · 퍼스트몰</span><span class="tag">Flutter</span><span class="tag">Figma</span><span class="tag">Photoshop</span><span class="tag">Illustrator</span>
           </div>
         </div>
       </div>
@@ -145,37 +141,54 @@
         <li class="syn rv" style="--i:0">
           <div class="syn-art" aria-hidden="true">
             <div class="mini-phone"><i></i><i class="hl" style="height:12px"></i><i style="height:8px;width:80%"></i><i style="height:8px;width:65%"></i><i style="height:46px;margin-top:6px;background:var(--blue-50)"></i><i style="height:8px;width:70%"></i></div>
-            <span class="ruler">16px · 1.6</span>
+            <span class="ruler">반응형</span>
           </div>
-          <div class="syn-txt"><span class="num">01</span><h3>모바일 최적화 시선 설계</h3><p>반응형 웹 실무 경험을 바탕으로 모바일 디바이스에서의 가독성과 여백 비율을 극대화합니다.</p></div>
+          <div class="syn-txt"><span class="num">01</span><h3>반응형 퍼블리싱</h3><p>PC 시안 하나로도 태블릿·모바일까지 자연스럽게 이어지도록, 웹표준에 맞춰 구현합니다.</p></div>
         </li>
         <li class="syn rv" style="--i:1">
           <div class="syn-art" aria-hidden="true">
-            <div class="mini-flow" id="miniFlow"><div class="is-on"><b>01</b>도입 · 시선 끌기</div><div><b>02</b>설득 · 근거 제시</div><div><b>03</b>전환 · 구매 유도</div></div>
+            <div class="mini-flow" id="miniFlow"><div class="is-on"><b>01</b>구조 · 와이어</div><div><b>02</b>디자인 시안</div><div><b>03</b>퍼블리싱</div></div>
           </div>
-          <div class="syn-txt"><span class="num">02</span><h3>논리적인 정보 구조화</h3><p>웹사이트 IA 설계 경험을 상세페이지의 도입-설득-전환 스토리라인에 적용합니다.</p></div>
+          <div class="syn-txt"><span class="num">02</span><h3>디자인부터 구현까지</h3><p>디자인을 직접 하기 때문에 구현 가능한 화면을 설계하고, 시안과 결과물의 차이를 줄입니다.</p></div>
         </li>
         <li class="syn rv" style="--i:2">
           <div class="syn-art" aria-hidden="true">
             <div class="mini-toast">
-              <div><b style="background:var(--blue-500)">✂</b><p>detail_01~12.jpg<small>슬라이싱 완료 · 860px</small></p></div>
-              <div><b style="background:var(--green-500)">✓</b><p>WebP 변환 · 72% 절감<small>4.8MB → 1.3MB</small></p></div>
-              <div><b style="background:var(--yellow-400);color:#191F28">↑</b><p>스마트스토어 등록 대응<small>alt · 용량 가이드 체크</small></p></div>
+              <div><b style="background:var(--blue-500)">⚙</b><p>관리자 페이지 퍼블리싱<small>총관리자 · 강사 · 학부모 · 학생</small></p></div>
+              <div><b style="background:var(--green-500)">✓</b><p>Flutter 웹앱 빌드<small>결제 · 위치권한 연동</small></p></div>
+              <div><b style="background:var(--yellow-400);color:#191F28">↑</b><p>빌더 환경 대응<small>그누보드 · 아임웹 · 퍼스트몰</small></p></div>
             </div>
           </div>
-          <div class="syn-txt"><span class="num">03</span><h3>원활한 웹·커머스 협업</h3><p>이미지 슬라이싱, 용량 최적화, 웹 표준에 대한 이해로 등록 및 유지보수 대응력을 갖췄습니다.</p></div>
+          <div class="syn-txt"><span class="num">03</span><h3>관리자 · 웹앱까지</h3><p>홈페이지뿐 아니라 역할별 관리자 화면, Flutter 웹앱, 빌더 기반 사이트까지 대응합니다.</p></div>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- ========== 03 Web Archive ========== -->
-  <section class="sec web" id="web" data-sec>
+  <!-- ========== Process (dark) ========== -->
+  <section class="sec process" id="process" data-sec>
     <div class="inner">
       <div class="sec-head rv">
-        <span class="sec-label">Portfolio 01 · Web &amp; Publishing</span>
-        <h2 class="sec-tit">디자인에 참여한 홈페이지</h2>
-        <p class="sec-desc">웹에이전시에서 진행한 작업 중 <b>최근 2개월간 디자인에 참여한 4건</b>만 추렸습니다.<br>카드를 누르면 메인 페이지 전체 디자인을 볼 수 있습니다.</p>
+        <span class="sec-label">How I Work</span>
+        <h2 class="sec-tit">요구사항 정리부터 퍼블리싱까지,<br><em>끊김 없이</em> 이어지는 작업 방식</h2>
+        <p class="sec-desc">컨셉을 글로 먼저 정하고, 같은 기준으로 시안과 코드까지 이어갑니다.</p>
+      </div>
+      <ul class="pc-list">
+        <li class="pc rv" style="--i:0"><div class="pc-art" aria-hidden="true"><div class="pc-chip"><span>메뉴 구조</span><span class="on">클라이언트 자료</span><span>섹션 구성</span><span>타겟</span><span>목적</span><span class="on" style="animation-delay:1.2s">요청 목록</span></div></div><div class="pc-txt"><span class="step">STEP 01</span><h3>요구사항 정리</h3><p>클라이언트 자료와 기존 사이트로 메뉴 구조와 섹션별 콘텐츠를 정리하고, 자료에 없는 내용은 요청 목록으로 따로 남깁니다.</p></div></li>
+        <li class="pc rv" style="--i:1"><div class="pc-art" aria-hidden="true"><div class="pc-palette"><i style="background:#0046FF"></i><i style="background:#8CD2F5"></i><i style="background:#FFD600"></i><i style="background:#EF8CA5"></i></div></div><div class="pc-txt"><span class="step">STEP 02</span><h3>컨셉 · 레퍼런스</h3><p>업종·타겟·목적에 맞춰 컨셉 키워드를 도출하고, 그 기준으로 맞는 레퍼런스를 고릅니다. 레퍼런스의 전체 무드를 참고해 타이포 위계를 정합니다.</p></div></li>
+        <li class="pc rv" style="--i:2"><div class="pc-art" aria-hidden="true"><div class="pc-wire"><i class="b"></i><i style="height:8px;width:70%"></i><i style="height:8px;width:50%"></i><i class="b" style="height:40px"></i><i style="height:8px;width:80%"></i></div></div><div class="pc-txt"><span class="step">STEP 03</span><h3>디자인 시안</h3><p>정리한 키워드·레퍼런스·타이포 위계를 Claude에 넘겨 디자인 시안을 잡고, Figma 또는 HTML 코드를 직접 수정하며 디자인을 완성합니다.</p></div></li>
+        <li class="pc rv" style="--i:3"><div class="pc-art" aria-hidden="true"><div class="pc-slice-wrap"><div class="pc-slice"></div><em style="top:22%">PC</em><em style="top:55%">Tablet</em><em style="top:88%">Mobile</em></div></div><div class="pc-txt"><span class="step">STEP 04</span><h3>퍼블리싱</h3><p>공통 뼈대와 섹션 기준 선택자 규칙으로 구조를 잡고, 반응형·접근성·SEO까지 챙겨 마무리합니다.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 03 Work ========== -->
+  <section class="sec web" id="work" data-sec>
+    <div class="inner">
+      <div class="sec-head rv">
+        <span class="sec-label">Work</span>
+        <h2 class="sec-tit">직접 디자인하고 퍼블리싱한 홈페이지</h2>
+        <p class="sec-desc">전체 작업 중 <b>디자인까지 맡은 대표 작업</b>을 먼저 소개합니다.<br>카드를 누르면 메인 페이지 전체 디자인을 볼 수 있습니다.</p>
       </div>
     </div>
     <div class="tpl rv" style="--i:1">
@@ -183,6 +196,7 @@
     </div>
     <div class="inner">
       <div class="tpl-ctrl">
+        <a href="portfolio.html" class="btn dark m"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>전체 작업물 보기 <span id="pfTotal"></span></a>
         <div class="tpl-bar" id="tplBar"><i id="tplDrag"></i></div>
         <div class="tpl-btns">
           <button class="ibtn nav" id="tplPrev" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -192,32 +206,15 @@
     </div>
   </section>
 
-  <!-- ========== 04 Detail Pages ========== -->
-  <section class="sec detail" id="detail" data-sec>
+  <!-- ========== 04 Side Work ========== -->
+  <section class="sec detail" id="detail" hidden>
     <div class="inner">
       <div class="sec-head rv">
-        <span class="sec-label">Portfolio 02 · Detail Pages</span>
-        <h2 class="sec-tit">상세페이지 작업물</h2>
-        <p class="sec-desc">Claude와 AI 이미지 생성을 활용해, 요구사항에 맞춰 제작해 본 상세페이지입니다.<br>아직 서툰 부분이 많지만, 하나씩 배우면서 더 잘 만들 수 있도록 성장하고 싶습니다.</p>
+        <span class="sec-label">Side Work · Detail Pages</span>
+        <h2 class="sec-tit">상세페이지 디자인</h2>
+        <p class="sec-desc">사이드 프로젝트로 Claude와 AI 이미지 생성을 활용해 제작한 상세페이지입니다.<br>모바일 860px 기준으로 정보 위계와 가독성을 고민했습니다.</p>
       </div>
       <div class="dp-grid" id="dpGrid"></div>
-    </div>
-  </section>
-
-  <!-- ========== Process (dark) ========== -->
-  <section class="sec process" id="process" data-sec>
-    <div class="inner">
-      <div class="sec-head rv">
-        <span class="sec-label">How I Work</span>
-        <h2 class="sec-tit">기획부터 등록까지,<br><em>끊김 없이</em> 이어지는 작업 방식</h2>
-        <p class="sec-desc">웹 퍼블리싱 실무에서 익힌 구조적 사고를 상세페이지 제작 전 과정에 적용합니다.</p>
-      </div>
-      <ul class="pc-list">
-        <li class="pc rv" style="--i:0"><div class="pc-art" aria-hidden="true"><div class="pc-chip"><span>가성비</span><span class="on">72h 보습</span><span>저자극</span><span>후기 4.9</span><span>성분</span><span class="on" style="animation-delay:1.2s">무향</span></div></div><div class="pc-txt"><span class="step">STEP 01</span><h3>소구점 도출</h3><p>상품 스펙·리뷰·경쟁사를 분석해 고객이 반응할 핵심 메시지 3가지를 정리합니다.</p></div></li>
-        <li class="pc rv" style="--i:1"><div class="pc-art" aria-hidden="true"><div class="pc-wire"><i class="b"></i><i style="height:8px;width:70%"></i><i style="height:8px;width:50%"></i><i class="b" style="height:40px"></i><i style="height:8px;width:80%"></i></div></div><div class="pc-txt"><span class="step">STEP 02</span><h3>스토리라인 · 와이어</h3><p>도입-설득-전환 흐름으로 섹션을 나누고 정보 위계를 와이어프레임으로 먼저 검증합니다.</p></div></li>
-        <li class="pc rv" style="--i:2"><div class="pc-art" aria-hidden="true"><div class="pc-palette"><i style="background:#0046FF"></i><i style="background:#8CD2F5"></i><i style="background:#FFD600"></i><i style="background:#EF8CA5"></i></div></div><div class="pc-txt"><span class="step">STEP 03</span><h3>비주얼 디자인</h3><p>톤앤매너·타이포 시스템을 정하고 모바일 860px 기준 가독성을 우선해 시안을 완성합니다.</p></div></li>
-        <li class="pc rv" style="--i:3"><div class="pc-art" aria-hidden="true"><div class="pc-slice-wrap"><div class="pc-slice"></div><em style="top:22%">01.webp</em><em style="top:55%">02.webp</em><em style="top:88%">03.webp</em></div></div><div class="pc-txt"><span class="step">STEP 04</span><h3>슬라이싱 · 등록 대응</h3><p>쇼핑몰 가이드에 맞춘 분할·WebP 최적화로 로딩 속도와 유지보수 편의까지 챙깁니다.</p></div></li>
-      </ul>
     </div>
   </section>
 </main>
@@ -229,10 +226,10 @@
       <div class="ft-cta">
         <div class="rv">
           <span class="sec-label">Contact</span>
-          <h2>함께 설득력 있는 상세페이지를<br>만들어 보고 싶습니다</h2>
+          <h2>디자인부터 퍼블리싱까지,<br>함께 만들어 보고 싶습니다</h2>
         </div>
         <div class="ft-btns rv" style="--i:1">
-          <button class="btn white" data-copy="chltndud0601@gmail.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>이메일 복사하기</button>
+          <a href="portfolio.html" class="btn white"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>작업물 보러가기</a>
           <a href="최수영_이력서.pdf" download="최수영_이력서.pdf" class="btn line-inv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>이력서 다운로드</a>
         </div>
       </div>
@@ -245,33 +242,40 @@
 </footer>
 
 <!-- Floating CTA -->
-<a href="#detail" class="fcta" id="fcta"><span class="thumbs" id="fctaThumbs"></span><b>상세페이지 작업물</b><span>바로 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<a href="portfolio.html" class="fcta" id="fcta"><span class="thumbs" id="fctaThumbs"></span><b>전체 작업물 <em id="fctaTotal"></em></b><span>보러 가기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 
 <!-- Toast -->
 <div class="toast" id="toast" role="status" aria-live="polite"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><span>이메일 주소가 복사되었습니다</span></div>
 
-<!-- Detail Viewer Modal -->
+<!-- Viewer Modal -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="miTitle" aria-hidden="true">
   <div class="modal-dim" data-close></div>
   <div class="modal-scroll" id="modalScroll">
     <div class="modal-wrap">
       <aside class="mi">
         <div class="mi-top"><span class="mi-count" id="miCount"></span><button class="mi-close" data-close aria-label="닫기 (ESC)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-        <div><span class="cat" id="miCat"></span><h2 id="miTitle"></h2></div>
+        <div><span class="cat" id="miCat"></span><div class="mi-role" id="miRole"></div><h2 id="miTitle"></h2></div>
         <p class="mi-desc" id="miDesc"></p>
+        <a class="btn main m mi-link" id="miLink" target="_blank" rel="noopener noreferrer" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>사이트 바로가기</a>
         <dl class="mi-dl" id="miMeta"></dl>
-        <div class="mi-point"><h4>디자인 포인트</h4><ul id="miPoints"></ul></div>
+        <div class="mi-points" id="miPoint"></div>
         <div class="mi-nav">
           <button id="miPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>이전 작업물</button>
           <button id="miNext">다음 작업물<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
         <p class="mi-key"><kbd>←</kbd><kbd>→</kbd> 작업물 이동 · <kbd>ESC</kbd> 닫기</p>
       </aside>
-      <div class="mv" id="mv"></div>
+      <div class="mv-col">
+        <div class="mp" id="mp" aria-label="페이지 선택" hidden></div>
+        <div class="mv" id="mv"></div>
+      </div>
     </div>
   </div>
 </div>
 
+<script src="js/data.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="js/viewer.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

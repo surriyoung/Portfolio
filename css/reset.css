@@ -9,3 +9,4 @@ ul,ol{list-style:none}
 img,svg{display:block;max-width:100%}
 .blind{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 html.is-locked{overflow:hidden}
+[hidden]{display:none!important}
